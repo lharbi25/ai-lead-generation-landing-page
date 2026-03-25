@@ -8,11 +8,6 @@ import * as THREE from 'three';
 function CrystalCoreGeometry() {
   const meshRef = useRef<THREE.Group>(null);
 
-  const createCrystal = () => {
-    const geometry = new THREE.IcosahedronGeometry(1.5, 5);
-    return geometry;
-  };
-
   useFrame(({ clock }) => {
     if (meshRef.current) {
       meshRef.current.rotation.x += 0.0003;
@@ -28,7 +23,8 @@ function CrystalCoreGeometry() {
   return (
     <group ref={meshRef}>
       {/* Main crystal */}
-      <mesh geometry={createCrystal()}>
+      <mesh>
+        <icosahedronGeometry args={[1.5, 5]} />
         <meshPhysicalMaterial
           color="#55ffaa"
           metalness={0.7}

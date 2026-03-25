@@ -44,7 +44,7 @@ function CrystalCoreGeometry() {
 
       {/* Inner glow crystal */}
       <mesh scale={0.8} position={[0, 0, 0]}>
-        <sphereGeometry args={[1.2, 32, 32]} />
+        <THREE.SphereGeometry args={[1.2, 32, 32]} attach="geometry" />
         <meshStandardMaterial
           color="#3b82ff"
           emissive="#3b82ff"
@@ -57,7 +57,7 @@ function CrystalCoreGeometry() {
 
       {/* Outer energy field */}
       <mesh scale={2.2}>
-        <icosahedronGeometry args={[1, 3]} />
+        <THREE.IcosahedronGeometry args={[1, 3]} attach="geometry" />
         <meshBasicMaterial
           color="#55ffaa"
           wireframe={true}

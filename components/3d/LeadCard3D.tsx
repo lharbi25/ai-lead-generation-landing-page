@@ -31,7 +31,7 @@ function FloatingLeadCard({ lead, index }: { lead: LeadData; index: number }) {
     <group ref={groupRef} position={[index * 3 - 3, 0, 0]}>
       {/* Card background - glassmorphic */}
       <mesh position={[0, 0, 0]}>
-        <planeGeometry args={[2, 2.5]} />
+        <THREE.PlaneGeometry args={[2, 2.5]} attach="geometry" />
         <meshStandardMaterial
           color="#1a2332"
           metalness={0.3}
@@ -45,7 +45,7 @@ function FloatingLeadCard({ lead, index }: { lead: LeadData; index: number }) {
 
       {/* Glowing border */}
       <mesh position={[0, 0, 0.01]}>
-        <planeGeometry args={[2.05, 2.55]} />
+        <THREE.PlaneGeometry args={[2.05, 2.55]} attach="geometry" />
         <meshBasicMaterial
           color="#55ffaa"
           wireframe={true}
@@ -57,7 +57,7 @@ function FloatingLeadCard({ lead, index }: { lead: LeadData; index: number }) {
       {/* Data point particles */}
       {[0, 1, 2].map((i) => (
         <mesh key={`particle-${i}`} position={[Math.cos(i) * 0.5, Math.sin(i) * 0.5, 0.1]}>
-          <sphereGeometry args={[0.08, 16, 16]} />
+          <THREE.SphereGeometry args={[0.08, 16, 16]} attach="geometry" />
           <meshBasicMaterial color="#3b82ff" emissive="#3b82ff" />
         </mesh>
       ))}
